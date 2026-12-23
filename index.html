@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZeTaTok | Prompt Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0a101b;--panel:#111c2b;--line:#28384b;--muted:#a1b1c4;--ink:#ecf4ff;--accent:#62e6c4}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(ellipse at 80% 0,#163943 0,transparent 48%),var(--bg);color:var(--ink)}main{max-width:1120px;margin:auto;padding:32px 24px 48px}header{display:flex;gap:20px;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:1px solid var(--line)}.brand{font-weight:750;font-size:25px;letter-spacing:-1px}.brand span{color:var(--accent)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.eyebrow{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;font-weight:650}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.9px;line-height:1.12;margin:20px 0 12px}p{color:var(--muted);line-height:1.6;max-width:780px}.controls{display:flex;gap:16px;flex-wrap:wrap;margin:28px 0 18px}.control{flex:1;min-width:180px}label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}select{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}select:focus-visible{outline:2px solid var(--accent)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.metric strong{display:block;font-size:35px;letter-spacing:-1px}.metric small{color:var(--muted)}.metric:last-child strong{color:var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel h2{font-size:16px;margin:0 0 14px}.panel pre{font:14px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#cfe0f5}.panel.contract pre{color:var(--accent)}.wide{grid-column:1/-1}.barrow{display:grid;grid-template-columns:100px 1fr 45px;align-items:center;gap:12px;margin:10px 0;font-size:13px}.track{height:10px;border-radius:5px;background:#25384a;overflow:hidden}.fill{height:100%;border-radius:5px;background:#718ba9}.fill.best{background:var(--accent)}.note{border-left:3px solid #e7bc6a;padding:12px 18px;background:#26251d;color:#e7d8b6;border-radius:6px;margin:20px 0;font-size:14px;line-height:1.55}footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:26px}@media(max-width:620px){main{padding:20px 14px}.grid{grid-template-columns:1fr}.metrics{gap:7px}.metric{padding:13px}.metric strong{font-size:26px}.metric small{font-size:11px}header a{font-size:13px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">Ze<span>Ta</span>Tok</div><a href="https://github.com/Aslesha584/ZeTaTok">GitHub repository</a></header>
+<div class="eyebrow" style="margin-top:30px">Research prototype · public showcase</div>
+<h1>Less prompt. More efficiency.</h1>
+<p>Explore a structured language for token-efficient AI instructions. Compare three synthetic tasks against recorded tokenizer measurements. No AI request is sent.</p>
+<div class="controls"><div class="control"><label for="task">Task example</label><select id="task"><option value="classify">Customer message classification</option><option value="extract">Invoice information extraction</option><option value="summarize">Meeting summarization</option></select></div><div class="control"><label for="encoding">Tokenizer encoding</label><select id="encoding"><option value="o200k_base">o200k_base</option><option value="cl100k_base">cl100k_base</option></select></div></div>
+<div aria-live="polite" class="metrics"><div class="metric"><small>Original text tokens</small><strong id="baseline">—</strong></div><div class="metric"><small>Shortest text tokens</small><strong id="shortest">—</strong></div><div class="metric"><small>Text reduction</small><strong id="saved">—</strong></div></div>
+<div class="grid"><section class="panel"><h2>Original instruction</h2><pre id="original"></pre></section><section class="panel contract"><h2>Intermediate task contract</h2><pre id="contract"></pre></section><section class="panel"><h2>Shortest recorded candidate</h2><pre id="candidate"></pre></section><section class="panel"><h2>Identical synthetic data</h2><pre id="data"></pre></section><section class="panel wide"><h2>Candidate comparison</h2><div id="bars"></div></section></div>
+<div class="note"><strong>Measurement scope:</strong> Counts include the original or candidate instruction plus identical synthetic data and delimiter. They exclude API framing, output, reasoning, caching, retries and other costs. Live AI quality and actual financial savings are unverified; shorter is not automatically safe.</div>
+<footer>ZeTaTok · Aslesha M · Research showcase, December 2026. Fixed examples and stored measurements; arbitrary-prompt compilation is not included.</footer></main>
+<script id="fixture" type="application/json">{
+  "schema": 1,
+  "countScope": "instruction + identical synthetic data separated by \\n\\nDATA:\\n",
+  "qualityStatus": "Not evaluated with live models",
+  "examples": [
+    {
+      "task": "classify",
+      "contract": "zt 1\ntask classify\nsource message\nlabels payment,refund,login,delivery,other\nunclear other\noutput label\nfacts given",
+      "input": "My parcel still has not arrived.",
+      "variants": [
+        {
+          "id": "baseline",
+          "text": "Please classify the customer message into exactly one of the following categories: payment, refund, login, delivery, other. If none of the first four categories clearly applies, select other. Do not invent facts. Return only the category."
+        },
+        {
+          "id": "plain",
+          "text": "Classify the message into exactly one of these labels: payment, refund, login, delivery, other. If unclear, use other. Use only given facts. Return the label only."
+        },
+        {
+          "id": "compact",
+          "text": "Classify message: payment|refund|login|delivery|other. Unclear: other. Given facts only. Output exactly one label only."
+        },
+        {
+          "id": "structured",
+          "text": "classify message; labels=payment,refund,login,delivery,other; unclear=other; facts=given only; output=exactly one label only"
+        }
+      ],
+      "counts": {
+        "o200k_base": {
+          "baseline": 55,
+          "plain": 46,
+          "compact": 38,
+          "structured": 42
+        },
+        "cl100k_base": {
+          "baseline": 55,
+          "plain": 46,
+          "compact": 38,
+          "structured": 41
+        }
+      }
+    },
+    {
+      "task": "extract",
+      "contract": "zt 1\ntask extract\nsource invoice\nfields invoice_number,date,total,currency\nmissing null\noutput json\nfacts given",
+      "input": "Invoice #INV-24. Date: 2026-12-20. Total: INR 1200.",
+      "variants": [
+        {
+          "id": "baseline",
+          "text": "Extract the invoice number, date, total and currency from the provided invoice. Return a JSON object with those four fields. If a field is missing, set it to null rather than guessing. Do not provide any additional text."
+        },
+        {
+          "id": "plain",
+          "text": "Extract the following fields from the invoice: invoice_number, date, total, currency. Return a JSON object with all fields, using null for missing fields. Do not guess or add text."
+        },
+        {
+          "id": "compact",
+          "text": "Extract invoice fields: invoice_number, date, total, currency. JSON object only, all fields; missing=null; given facts only, no guessing."
+        },
+        {
+          "id": "structured",
+          "text": "extract invoice(invoice_number,date,total,currency); output=JSON object only with all fields; missing=null; facts=given only; no guessing"
+        }
+      ],
+      "counts": {
+        "o200k_base": {
+          "baseline": 70,
+          "plain": 63,
+          "compact": 55,
+          "structured": 54
+        },
+        "cl100k_base": {
+          "baseline": 71,
+          "plain": 64,
+          "compact": 56,
+          "structured": 56
+        }
+      }
+    },
+    {
+      "task": "summarize",
+      "contract": "zt 1\ntask summarize\nsource meeting\nbullets 3\ninclude decisions,action_items\noutput bullets\nfacts given",
+      "input": "The team decided to release on Friday. Mina will update the documentation.",
+      "variants": [
+        {
+          "id": "baseline",
+          "text": "Summarize the meeting in three bullet points. Include decisions and action items. Do not invent information."
+        },
+        {
+          "id": "plain",
+          "text": "Summarize the meeting in exactly 3 bullet points. Include decisions, action items. Do not invent information."
+        },
+        {
+          "id": "compact",
+          "text": "Summarize meeting: exactly 3 bullets; include decisions, action items. Given facts only."
+        },
+        {
+          "id": "structured",
+          "text": "summarize meeting; bullets=exactly 3; include=decisions, action items; facts=given only"
+        }
+      ],
+      "counts": {
+        "o200k_base": {
+          "baseline": 37,
+          "plain": 39,
+          "compact": 36,
+          "structured": 41
+        },
+        "cl100k_base": {
+          "baseline": 38,
+          "plain": 40,
+          "compact": 37,
+          "structured": 42
+        }
+      }
+    }
+  ]
+}
+</script>
+<script>
+const corpus=JSON.parse(document.getElementById('fixture').textContent);
+const byId=id=>document.getElementById(id);
+function render(){
+  const entry=corpus.examples.find(x=>x.task===byId('task').value);
+  const counts=entry.counts[byId('encoding').value];
+  const best=entry.variants.reduce((a,b)=>counts[b.id]<counts[a.id]?b:a);
+  byId('baseline').textContent=counts.baseline;
+  byId('shortest').textContent=counts[best.id];
+  byId('saved').textContent=((counts.baseline-counts[best.id])/counts.baseline*100).toFixed(1)+'%';
+  byId('original').textContent=entry.variants.find(x=>x.id==='baseline').text;
+  byId('contract').textContent=entry.contract;
+  byId('candidate').textContent=best.text;
+  byId('data').textContent=entry.input;
+  const bars=byId('bars');bars.replaceChildren();
+  const max=Math.max(...Object.values(counts));
+  for(const v of entry.variants){
+    const row=document.createElement('div');row.className='barrow';
+    const name=document.createElement('span');name.textContent=v.id;
+    const track=document.createElement('div');track.className='track';
+    const fill=document.createElement('div');fill.className='fill'+(v.id===best.id?' best':'');fill.style.width=(counts[v.id]/max*100)+'%';track.append(fill);
+    const n=document.createElement('span');n.textContent=counts[v.id];row.append(name,track,n);bars.append(row);
+  }
+}
+byId('task').addEventListener('change',render);byId('encoding').addEventListener('change',render);render();
+</script>
+</body></html>

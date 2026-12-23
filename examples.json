@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "countScope": "instruction + identical synthetic data separated by \\n\\nDATA:\\n",
+  "qualityStatus": "Not evaluated with live models",
+  "examples": [
+    {
+      "task": "classify",
+      "contract": "zt 1\ntask classify\nsource message\nlabels payment,refund,login,delivery,other\nunclear other\noutput label\nfacts given",
+      "input": "My parcel still has not arrived.",
+      "variants": [
+        {
+          "id": "baseline",
+          "text": "Please classify the customer message into exactly one of the following categories: payment, refund, login, delivery, other. If none of the first four categories clearly applies, select other. Do not invent facts. Return only the category."
+        },
+        {
+          "id": "plain",
+          "text": "Classify the message into exactly one of these labels: payment, refund, login, delivery, other. If unclear, use other. Use only given facts. Return the label only."
+        },
+        {
+          "id": "compact",
+          "text": "Classify message: payment|refund|login|delivery|other. Unclear: other. Given facts only. Output exactly one label only."
+        },
+        {
+          "id": "structured",
+          "text": "classify message; labels=payment,refund,login,delivery,other; unclear=other; facts=given only; output=exactly one label only"
+        }
+      ],
+      "counts": {
+        "o200k_base": {
+          "baseline": 55,
+          "plain": 46,
+          "compact": 38,
+          "structured": 42
+        },
+        "cl100k_base": {
+          "baseline": 55,
+          "plain": 46,
+          "compact": 38,
+          "structured": 41
+        }
+      }
+    },
+    {
+      "task": "extract",
+      "contract": "zt 1\ntask extract\nsource invoice\nfields invoice_number,date,total,currency\nmissing null\noutput json\nfacts given",
+      "input": "Invoice #INV-24. Date: 2026-12-20. Total: INR 1200.",
+      "variants": [
+        {
+          "id": "baseline",
+          "text": "Extract the invoice number, date, total and currency from the provided invoice. Return a JSON object with those four fields. If a field is missing, set it to null rather than guessing. Do not provide any additional text."
+        },
+        {
+          "id": "plain",
+          "text": "Extract the following fields from the invoice: invoice_number, date, total, currency. Return a JSON object with all fields, using null for missing fields. Do not guess or add text."
+        },
+        {
+          "id": "compact",
+          "text": "Extract invoice fields: invoice_number, date, total, currency. JSON object only, all fields; missing=null; given facts only, no guessing."
+        },
+        {
+          "id": "structured",
+          "text": "extract invoice(invoice_number,date,total,currency); output=JSON object only with all fields; missing=null; facts=given only; no guessing"
+        }
+      ],
+      "counts": {
+        "o200k_base": {
+          "baseline": 70,
+          "plain": 63,
+          "compact": 55,
+          "structured": 54
+        },
+        "cl100k_base": {
+          "baseline": 71,
+          "plain": 64,
+          "compact": 56,
+          "structured": 56
+        }
+      }
+    },
+    {
+      "task": "summarize",
+      "contract": "zt 1\ntask summarize\nsource meeting\nbullets 3\ninclude decisions,action_items\noutput bullets\nfacts given",
+      "input": "The team decided to release on Friday. Mina will update the documentation.",
+      "variants": [
+        {
+          "id": "baseline",
+          "text": "Summarize the meeting in three bullet points. Include decisions and action items. Do not invent information."
+        },
+        {
+          "id": "plain",
+          "text": "Summarize the meeting in exactly 3 bullet points. Include decisions, action items. Do not invent information."
+        },
+        {
+          "id": "compact",
+          "text": "Summarize meeting: exactly 3 bullets; include decisions, action items. Given facts only."
+        },
+        {
+          "id": "structured",
+          "text": "summarize meeting; bullets=exactly 3; include=decisions, action items; facts=given only"
+        }
+      ],
+      "counts": {
+        "o200k_base": {
+          "baseline": 37,
+          "plain": 39,
+          "compact": 36,
+          "structured": 41
+        },
+        "cl100k_base": {
+          "baseline": 38,
+          "plain": 40,
+          "compact": 37,
+          "structured": 42
+        }
+      }
+    }
+  ]
+}
