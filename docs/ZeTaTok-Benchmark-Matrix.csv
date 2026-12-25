@@ -1,0 +1,27 @@
+﻿Data/workload,Original baseline,Existing/strong comparator,X savings (named original),Integrated method,Y savings (vs comparator),Before quality,After quality,Status,Units/scope
+Sentiment (7B fresh simple),"4,634 full","1,120 concise English",75.83%,"ZTSpec 1,080",3.57%,20/20,20/20,Smoke pass; no deployment,Input tokens; full 19/20; overall 76.69%.
+Sentiment (1.5B simple),"4,430 full",985 concise English,77.77%,ZTSpec 945,4.06%,20/20,20/20,Smoke pass,Input; overall 78.67%.
+Sentiment vs PromptC,985 manual,"1,025 PromptC emitted",-4.06%,ZTSpec 945,7.80%,20/20,20/20,Smoke pass,PromptC no-op fallback is stronger comparator (4.06%).
+Sentiment vs TOON scalar,985 manual,986 TOON,-0.10%,ZTSpec 945,4.16%,20/20,20/20,Smoke pass,Same projected string; actual TOON.
+Sentiment vs LMQL simple,985 manual,725 optimized LMQL,26.40%,ZTSpec + LMQL 685,5.52%,20/20,20/20,Exploratory,Previously evaluated fixtures.
+Sentiment vs LMQL hard,"1,098 manual",838 optimized LMQL,23.68%,ZTSpec + LMQL 798,4.77%,17/20,18/20,Reject,Manual English 19/20; existing method also lost quality.
+Text classification,273 manual + LMQL,273 manual + LMQL,N/A,ZTSpec + LMQL 267,2.20%,6/6,6/6,Smoke pass,No separate raw-record baseline.
+Uniform array (seen),701 manual JSON + LMQL,701 manual JSON + LMQL,N/A,TOON + ZTSpec + LMQL 548,21.83%,6/6,6/6,Exploratory,Seen explicit-policy cases.
+Uniform array (held out),614 manual JSON + LMQL,614 manual JSON + LMQL,N/A,TOON + ZTSpec + LMQL 505,17.75%,4/6,4/6,Reject,New wrong case despite equal aggregate accuracy.
+Nested objects (2 batches),"1,000 manual JSON + LMQL","1,000 manual JSON + LMQL",N/A,All four 980,2.00%,12/12,12/12,Smoke pass,"TOON, PromptC, ZTSpec, LMQL; only small pilot."
+Review batches (7B seen),"4,357 full","1,478 manual projected",66.08%,"Conservative ZTSpec + LMQL 1,338",9.47%,20/20,20/20,Exploratory,Overall 69.29%; aggressive candidate got 15/20.
+Review batches (7B holdout),"1,396 manual projected","1,396 manual projected",N/A,"Conservative ZTSpec + LMQL 1,256",10.03%,19/20,18/20,Reject,New wrong case C09.
+"TOON uniform arrays, 100 records","2,504 JSON text","1,516 TOON text",39.46%,No quality comparison,N/A,Unmeasured,Unmeasured,Count only,10/50 record tests 35.04%/39.00%.
+Verified repeat requests,"3,650 total model tokens","3,650 no cache",N/A,"Reviewed exact reuse 1,900 total",47.95%,48/50,48/50,Replay pass,50 -> 26 calls; repeated synthetic trace.
+Structured invoices,No measured model baseline,N/A,N/A,Trusted JSON extraction 0,N/A,N/A,100/100,Code tests,"Ordinary code, not new algorithm."
+Known text invoices,"1,615 original input","1,327 concise English",17.83%,Trusted direct parser 0,100%,8/12,12/12,Eligible template only,"Total tokens 1,751 -> 0; no paid invoice."
+Unstructured invoices,"1,212 full input",924 concise English,23.76%,Schema-aware ZTSpec 840,9.09%,5/12,2/12,Reject,"Current ZTSpec 1,032 / 0 correct, more tokens."
+Mixed invoices (total tokens),"3,801 full total","3,108 concise total",18.23%,"Trusted parser + original fallback 1,357",56.34%,13/24,17/24,Replay; fallback inadequate,12 eligible + 12 unstructured; input saving 58.95% vs concise.
+Search snippets (synthetic),"14,461 full JSON","4,268 projected JSON",70.49%,"Actual TOON + exact dedup 3,892",8.81%,20/20,15/20,Reject,Exact answer AND source ID; real local model.
+Search snippets (synthetic),"14,461 full JSON","4,268 projected JSON",70.49%,"ZeTaTok tabular packing + exact dedup 3,896",8.72%,20/20,20/20,Smoke pass,Exact answer AND source ID; real local model.
+Search vs TOON,"14,461 full JSON","3,892 TOON",73.09%,"Tabular 3,896",-0.10%,15/20,20/20,Compare; see paired gate,Same projected content; no general claim.
+Search lookup replay,220 fetches,220 no-cache fetches,N/A,140 exact cached fetches,36.36%,220/220 results,220/220 results,Simulated replay,"Request count, not model tokens or paid bill."
+Search holdout (12),No full record arm,"2,010 projected JSON",N/A,"Tabular 1,818",9.55%,9/12,10/12,Reject,Fresh varied cases; exact answer + citation.
+Search holdout vs TOON,No full record arm,"1,792 TOON",N/A,"Tabular 1,818",-1.45%,7/12,10/12,Compare; no universal claim,"Same projected content, held-out cases."
+Meeting summary (input),955 full input,907 concise,5.03%,ZTSpec 943,-3.97%,0/12 proxy,1/12 proxy,No input win,Strict format/exact phrase coverage is not verified semantic accuracy.
+Meeting summary (total),1464 full total,1842 concise total,-25.82%,ZTSpec 1361,26.11%,2/12 joint,6/12 joint,Inadequate quality; no rollout,"AI-assisted review, not independent human verification."
