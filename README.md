@@ -6,7 +6,8 @@ ZeTaTok (Zero + Takai + Token, a coined English–Japanese name) explores a comp
 
 **Project owner:** Aslesha M  
 **Stage:** Research prototype, December 2026  
-**Public repository:** College and portfolio showcase; not a production release.
+**Public repository:** Portfolio showcase; not a production release.  
+**Research report:** [Zenodo DOI: 10.5281/zenodo.25629994](https://doi.org/10.5281/zenodo.25629994)
 
 ## Problem
 
@@ -48,7 +49,7 @@ Synthetic samples using the o200k_base encoding, including identical task data a
 | Information extraction | 70 | 54 | 22.9% |
 | Meeting summarization | 37 | 36 | 2.7% |
 
-These are three predetermined examples, not an average enterprise saving. The counts exclude API message framing, output tokens, reasoning, caching, retries, evaluation and infrastructure costs. **Live model quality and net monetary savings have not yet been established.** The shortest candidate is not necessarily safe to deploy.
+These are three predetermined examples, not an average enterprise saving. The counts exclude API message framing, output tokens, reasoning, caching, retries, evaluation and infrastructure costs. **These original showcase counts do not measure model response quality.** The separate v1.0 synthetic local-model results are reported below. Production quality and net monetary savings are not established. The shortest candidate is not necessarily safe to deploy.
 
 ## Architecture
 
@@ -94,4 +95,23 @@ This project builds on a research area that already includes prompt compression 
 - `docs/ARCHITECTURE.md` — system design and research roadmap
 - `docs/BENCHMARK.md` — methodology, limitations and test record
 
-No open-source licensing grant is made by this showcase; third-party projects retain their own licenses.
+No open-source licensing grant is made for the showcase code; third-party projects retain their own licenses. The published v1.0 research report and benchmark matrix are available under CC BY 4.0.
+
+## ZeTaTok v1.0 research update (December 2026)
+
+The existing browser demo above is the original fixed-sample showcase. The v1.0 research prototype has now been evaluated with real local-model outputs on controlled synthetic workloads. Its private implementation includes ZTSpec, a compact domain-specific task specification and deterministic compiler, alongside quality-aware optimization and workflow routing.
+
+**Selected results:**
+- 76.69% fewer input tokens than full customer records on the 7B synthetic sentiment benchmark.
+- 3.57% fewer input tokens than manually optimized English, with 20/20 correct in both optimized arms.
+- 5.52% additional input-token saving over optimized LMQL on a previously observed simple test, with 20/20 correct.
+- 8.72% fewer input tokens than already optimized compact JSON on a synthetic web search result benchmark, with 20/20 exact answers and citations.
+- 47.95% fewer total tokens in an exact verified-request replay, with unchanged accuracy (48/50).
+- 56.34% fewer total tokens in a mixed-invoice replay (13/24 to 17/24 exact); unstructured fallback accuracy remains inadequate.
+
+Some harder tests introduced new incorrect cases and were rejected. These are controlled experimental results, not measurements of production customer bills. Research extensions are tested separately and are not automatically activated in the core platform.
+
+**Research report:** [Zenodo technical report](https://doi.org/10.5281/zenodo.25629994)  
+**Benchmark matrix:** [v1.0 comparison data](docs/ZeTaTok-Benchmark-Matrix.csv)
+
+Project concept and research direction: Aslesha M. Substantial AI assistance was used for research, implementation, experiments and drafting. Related open-source projects and limitations are credited in the report. No claim of patent protection, peer review or universal superiority is made. The private engine and full research release are not part of this public repository.
